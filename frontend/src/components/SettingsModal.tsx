@@ -25,11 +25,17 @@ type Props = {
   onChatsCleared: () => void;
 };
 
-const MODEL_OPTIONS = ["qwen-plus", "qwen-max", "qwen-turbo", "qwen-long"];
+const MODEL_OPTIONS = [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-3-flash-preview",
+];
 const DEFAULT_SETTINGS: SettingsData = {
-  qwenModel: "qwen-plus",
-  qwenEmbeddingModel: "text-embedding-v3",
-  qwenBaseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  qwenModel: "gemini-3.5-flash",
+  qwenEmbeddingModel: "gemini-embedding-001",
+  qwenBaseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/",
   personalInstructions: "",
   hasApiKey: false,
 };
@@ -181,21 +187,21 @@ export function SettingsModal({
           )}
 
           <Section
-            title="Qwen model"
-            description="PersonalAI uses Alibaba Cloud Model Studio's OpenAI-compatible endpoint. Changes apply to new responses."
+            title="Google Gemini model"
+            description="PersonalAI uses Google's Gemini OpenAI-compatible endpoint. Changes apply to new responses."
           >
             <div className="space-y-2.5">
               <div className="grid gap-2.5 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1 block text-[11px] font-medium text-muted">Chat model</span>
                   <input
-                    list="qwen-model-options"
+                    list="gemini-model-options"
                     value={form.qwenModel}
                     onChange={(e) => update({ qwenModel: e.target.value })}
                     className={inputClass}
-                    placeholder="qwen-plus"
+                    placeholder="gemini-3.5-flash"
                   />
-                  <datalist id="qwen-model-options">
+                  <datalist id="gemini-model-options">
                     {MODEL_OPTIONS.map((model) => (
                       <option key={model} value={model} />
                     ))}
@@ -207,7 +213,7 @@ export function SettingsModal({
                     value={form.qwenEmbeddingModel}
                     onChange={(e) => update({ qwenEmbeddingModel: e.target.value })}
                     className={inputClass}
-                    placeholder="text-embedding-v3"
+                    placeholder="gemini-embedding-001"
                   />
                 </label>
               </div>
@@ -217,7 +223,7 @@ export function SettingsModal({
                   value={form.qwenBaseUrl}
                   onChange={(e) => update({ qwenBaseUrl: e.target.value })}
                   className={inputClass}
-                  placeholder="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+                  placeholder="https://generativelanguage.googleapis.com/v1beta/openai/"
                 />
               </label>
 
@@ -247,8 +253,8 @@ export function SettingsModal({
                     <div className="truncate text-[10.5px] text-muted" title={status?.message}>
                       {status?.message ||
                         (form.hasApiKey
-                          ? "Test the connection to Qwen."
-                          : "Add DASHSCOPE_API_KEY to your .env file.")}
+                          ? "Test the connection to Google Gemini."
+                          : "Add GOOGLE_API_KEY to your .env file.")}
                     </div>
                   </div>
                 </div>

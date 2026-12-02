@@ -9,16 +9,16 @@ export async function getModelConfig() {
     prisma.setting.findUnique({ where: { key: "qwenBaseUrl" } }),
   ]);
   return {
-    model: model?.value || env.qwenModel,
-    embeddingModel: embeddingModel?.value || env.qwenEmbeddingModel,
-    baseUrl: baseUrl?.value || env.qwenBaseUrl,
+    model: model?.value || env.geminiModel,
+    embeddingModel: embeddingModel?.value || env.geminiEmbeddingModel,
+    baseUrl: baseUrl?.value || env.geminiBaseUrl,
   };
 }
 
 export async function getQwenClient() {
   const { baseUrl } = await getModelConfig();
   return new OpenAI({
-    apiKey: env.dashscopeApiKey,
+    apiKey: env.googleApiKey,
     baseURL: baseUrl,
   });
 }

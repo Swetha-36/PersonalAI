@@ -13,7 +13,7 @@ settingsRouter.get("/", async (_req, res) => {
     qwenEmbeddingModel: cfg.embeddingModel,
     qwenBaseUrl: cfg.baseUrl,
     personalInstructions: personalInstructions?.value || "",
-    hasApiKey: !!env.dashscopeApiKey,
+    hasApiKey: !!env.googleApiKey,
   });
 });
 
@@ -34,13 +34,13 @@ settingsRouter.put("/", async (req, res) => {
     qwenEmbeddingModel: cfg.embeddingModel,
     qwenBaseUrl: cfg.baseUrl,
     personalInstructions: pi?.value || "",
-    hasApiKey: !!env.dashscopeApiKey,
+    hasApiKey: !!env.googleApiKey,
   });
 });
 
 settingsRouter.get("/status", async (_req, res) => {
-  if (!env.dashscopeApiKey) {
-    return res.json({ ok: false, message: "DASHSCOPE_API_KEY is not configured." });
+  if (!env.googleApiKey) {
+    return res.json({ ok: false, message: "GOOGLE_API_KEY is not configured." });
   }
   try {
     const client = await getQwenClient();
@@ -49,10 +49,9 @@ settingsRouter.get("/status", async (_req, res) => {
     await client.chat.completions.create({
       model,
       messages: [{ role: "user", content: "Reply with OK." }],
-      max_tokens: 5,
     });
-    res.json({ ok: true, message: "Connected to Qwen API." });
+    res.json({ ok: true, message: "Connected to Google Gemini API." });
   } catch (err: any) {
-    res.json({ ok: false, message: err?.message || "Failed to connect to Qwen API." });
+    res.json({ ok: false, message: err?.message || "Failed to connect to Google Gemini API." });
   }
 });

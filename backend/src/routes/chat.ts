@@ -75,10 +75,10 @@ async function streamResponse(opts: {
 
   const send = sseSender(res);
 
-  if (!env.dashscopeApiKey) {
+  if (!env.googleApiKey) {
     send("error", {
       error:
-        "DASHSCOPE_API_KEY is not configured. Add your Alibaba Cloud Model Studio API key to .env and restart the backend.",
+        "GOOGLE_API_KEY is not configured. Add your Google Gemini API key to .env and restart the backend.",
     });
     res.end();
     return;
